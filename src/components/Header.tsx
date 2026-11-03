@@ -5,6 +5,7 @@ import ScrollProgress from "./ScrollProgress";
 
 export default function Header() {
   const readings = false;
+  const newsletter = false;
   return (
     <header className="sticky z-50 top-0 bg-background/50 backdrop-blur-sm border-b border-foreground/10">
         <div className="max-w-7xl mx-auto flex items-center px-6 py-3">
@@ -15,7 +16,7 @@ export default function Header() {
               <SectionNav />
             </div>
             <div className="flex-1 justify-end flex items-center gap-6">
-                <Link href="/newsletter" className="btn-secondary">Newsletter</Link>
+                { newsletter && <Link href="/newsletter" className="btn-secondary">Newsletter</Link> }
                 { readings &&  <Link href="/readings" className="btn-secondary">Readings</Link>} 
                 < a 
                   href="/resume.pdf"
