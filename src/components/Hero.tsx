@@ -5,6 +5,19 @@ import RotatingRole from "@/components/RotatingRole";
 import Image from "next/image";
 import heroImg from "@/assets/hero.png"
 import { motion } from "motion/react";
+import { experiences } from "@/lib/experience";
+
+const tcuUrl = experiences.find((e) => e.title === "Undergraduate Teaching Assistant")?.url;
+const researchUrl = experiences.find((e) => e.title === "AI/ML Research Assistant")?.url;
+const amdUrl = experiences.find((e) => e.company === "AMD")?.url;
+
+function InlineLink({ href, children }: { href?: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="underline">
+      {children}
+    </a>
+  );
+}
 
 export default function Hero() {
   return (
@@ -51,10 +64,10 @@ export default function Hero() {
               transition={{ duration: 1.0, delay: 0.7 }}
               className="text-sm text-foreground mt-6 leading-relaxed max-w-prose"
             >
-              A senior at Texas Christian University (TCU) studying Computer Science,
+              A senior at <InlineLink href={tcuUrl}>Texas Christian University</InlineLink> (TCU) studying Computer Science,
               Mathematics, and Economics, graduating with a B.S. in May 2027. I'm the product of
-              cultivating Machine Learning undergraduate research and CS tutoring with two
-              strong industry internships at AMD.
+              cultivating machine learning <InlineLink href={researchUrl}>undergraduate research</InlineLink> and CS tutoring with two
+              strong industry internships at <InlineLink href={amdUrl}>AMD</InlineLink>.
             </motion.p>
             <motion.p
               initial={{ opacity: 0, y: 15 }}
@@ -69,9 +82,9 @@ export default function Hero() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.0, delay: 0.7 }}
-              className="text-sm text-foreground mt-6 leading-relaxed max-w-prose font-semibold"
+              className="text-sm text-foreground mt-6 leading-relaxed max-w-prose"
             >
-              I am currently searching for Summer 2027 internships before beginning my master's in Fall 2027.
+              I will have the opportunity to work at <InlineLink href="https://www.coinbase.com">Coinbase</InlineLink> as a Software Engineer Intern in Summer 2027 before beginning my master's in Fall 2027.
             </motion.p>
             <div className="flex items-center gap-4 mt-8">
                 <a href="mailto:griffin.kuchar@gmail.com" className="btn-primary">

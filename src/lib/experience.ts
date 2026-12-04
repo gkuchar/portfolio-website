@@ -1,5 +1,19 @@
 export const experiences = [
   {
+    company: "Coinbase",
+    title: "Software Engineer Intern",
+    team: "Consumer Product Group",
+    date: "May 2027 - August 2027",
+    location: "San Francisco, California",
+    bullets: [
+      "Learning, building, and shipping for millions of users.",
+      "Incoming Summer 2027",
+    ],
+    logo: "/logos/coinbase.png",
+    url: "https://www.coinbase.com",
+  },
+  
+  {
     company: "AMD",
     title: "Systems Engineering Intern",
     team: "Mobile Systems (SoC) Team",
