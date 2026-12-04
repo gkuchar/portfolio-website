@@ -12,10 +12,10 @@ export default function Home() {
     <main className="max-w-6xl mx-auto px-6">
       <Hero />
       <About />
-      <Skills />
       <Experience />
-      <Projects />
       <Roadmap />
+      <Projects />
+      <Skills />
       <Contact />
       <Footer />
     </main>
