@@ -54,7 +54,7 @@ export default function Roadmap() {
       </div>
 
       {/* horizontally scrollable timeline */}
-      <div ref={scrollRef} className="overflow-x-scroll timeline-scroll py-6">
+      <div ref={scrollRef} className="overflow-x-scroll timeline-scroll pt-6 pb-10">
         <div className="relative flex flex-nowrap gap-x-1 px-6 w-max mx-auto">
           {/* dashed arrow behind nodes, at photo-center height */}
           <motion.div

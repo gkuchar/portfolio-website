@@ -6,10 +6,13 @@ import type { RoadmapNode as RoadmapNodeType } from "@/lib/roadmap";
 export default function RoadmapNode({ node }: { node: RoadmapNodeType }) {
   const isCurrent = node.current;
 
-  const className = `flex flex-col items-center text-center shrink-0 p-4 rounded-2xl border-2 border-dashed transition-transform duration-300 hover:scale-[1.05] ${
+  // hover zoom used by every node; the current node puts it on its wrapper so the label scales too
+  const hoverScale = "transition-transform duration-300 hover:scale-[1.05]";
+
+  const className = `flex flex-col items-center text-center shrink-0 p-4 rounded-2xl border-2 border-dashed ${
     isCurrent
       ? "w-48 border-foreground bg-surface-dk"
-      : "w-44 border-transparent"
+      : `w-44 border-transparent ${hoverScale}`
   }`;
 
   const content = (
@@ -71,9 +74,15 @@ export default function RoadmapNode({ node }: { node: RoadmapNodeType }) {
   // current node → clickable mailto link; others → plain div
   if (isCurrent) {
     return (
-      <a href="mailto:griffin.kuchar@gmail.com" className={className}>
-        {content}
-      </a>
+      <div className={`relative ${hoverScale}`}>
+        <a href="mailto:griffin.kuchar@gmail.com" className={className}>
+          {content}
+        </a>
+        {/* label sits below the box without changing its height or alignment */}
+        <span className="absolute top-full left-1/2 -translate-x-1/2 mt-1 text-xs text-foreground">
+          current
+        </span>
+      </div>
     );
   }
 
